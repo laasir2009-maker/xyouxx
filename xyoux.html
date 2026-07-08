@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xyoux // the collective</title>
+    <style>
+        :root {
+            --baby-pink: #ffb3d9;
+            --hot-pink: #ff007f;
+            --glam-purple: #3c096c;
+            --sugar-white: #fff5fa;
+            --velvet-black: #0a020d;
+            --card-border: rgba(255, 179, 217, 0.4);
+            --chrome-text: linear-gradient(180deg, #ffffff 0%, #ffccd5 40%, #ff4791 70%, #ffffff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--velvet-black);
+            color: var(--sugar-white);
+            overflow-x: hidden;
+            letter-spacing: -0.04em;
+            position: relative;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Coquette Night Blur - Modeled after 6473993212763873.jpg and disco night.jpg */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(255, 0, 127, 0.22) 0%, rgba(0,0,0,0) 50%),
+                radial-gradient(circle at 15% 75%, rgba(255, 179, 217, 0.18) 0%, rgba(0,0,0,0) 55%),
+                radial-gradient(circle at 50% 50%, rgba(60, 9, 108, 0.4) 0%, rgba(0,0,0,0) 70%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Low-Exposure Flash Photo Film Grain */
+        .photo-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            z-index: 998;
+            pointer-events: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 2rem;
+            background: transparent;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: lowercase;
+            text-decoration: none;
+            letter-spacing: -0.08em;
+            transform: scaleY(0.85);
+            display: inline-block;
+            background: var(--chrome-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(255, 0, 127, 0.4));
+        }
+
+        .logo span {
+            font-family: 'Arial Black', sans-serif;
+            -webkit-text-fill-color: #fff;
+            text-shadow: 0 0 10px var(--baby-pink);
+        }
+
+        /* Sticker Label - Pulling directly from the lip-smacker/tamagotchi vibe */
+        .status-badge {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background: var(--hot-pink);
+            padding: 0.5rem 1.2rem;
+            transform: rotate(-3deg);
+            border: 2px solid #fff;
+            box-shadow: 3px 3px 0px rgba(0,0,0,1);
+        }
+
+        /* Stretched, High-Attitude Typography Hero */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: clamp(4rem, 15vw, 10.5rem);
+            font-weight: 900;
+            text-transform: lowercase;
+            line-height: 0.8;
+            letter-spacing: -0.06em;
+            margin-bottom: 2rem;
+            transform: scaleY(1.2); 
+        }
+
+        .hero h1 .italic-serif {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: transparent;
+            letter-spacing: -0.03em;
+            -webkit-text-stroke: 2px #fff;
+        }
+
+        .hero h1 .highlight {
+            color: var(--baby-pink);
+            text-shadow: 0 0 30px rgba(255, 179, 217, 0.6);
+        }
+
+        .hero p {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: #f7e6f0;
+            max-width: 460px;
+            margin-bottom: 3.5rem;
+            line-height: 1.4;
+        }
+
+        /* Glossy Plastic Button Styling */
+        .btn {
+            font-family: 'Arial Black', sans-serif;
+            display: inline-block;
+            padding: 1.3rem 4.5rem;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 3px solid #fff;
+            background: linear-gradient(180deg, #fff 0%, #ffccd5 100%);
+            color: var(--glam-purple);
+            box-shadow: 0 8px 0px rgba(0,0,0,1);
+            border-radius: 50px;
+        }
+
+        .btn:hover {
+            transform: translateY(3px);
+            box-shadow: 0 4px 0px rgba(0,0,0,1);
+            background: linear-gradient(180deg, var(--hot-pink) 0%, #d0006f 100%);
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Keepsake Invitation Ticket Pass */
+        .ticket-container {
+            display: none;
+            max-width: 450px;
+            width: 90%;
+            margin: 5rem auto;
+            background: linear-gradient(135deg, #240046 0%, #0a020d 100%);
+            border: 3px solid var(--baby-pink);
+            box-shadow: 0 0 40px rgba(255, 179, 217, 0.25), -12px 12px 0px var(--hot-pink);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .ticket-header {
+            background: linear-gradient(90deg, var(--hot-pink), var(--baby-pink));
+            color: #000;
+            padding: 0.9rem;
+            font-family: 'Arial Black', sans-serif;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            border-bottom: 2px solid #fff;
+        }
+
+        .ticket-body {
+            padding: 3.5rem 2.5rem;
+            border-bottom: 3px dashed var(--card-border);
+        }
+
+        .ticket-title {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 3.2rem;
+            text-transform: lowercase;
+            transform: scaleY(0.9);
+            margin-bottom: 2.5rem;
+            color: #fff;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .ticket-meta {
+            margin-bottom: 1.8rem;
+        }
+
+        .ticket-meta span {
+            display: block;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 0.7rem;
+            color: var(--baby-pink);
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.05em;
+        }
+
+        .ticket-meta div {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .ticket-footer {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.01);
+            text-align: center;
+        }
+
+        .barcode {
+            width: 85%;
+            height: 55px;
+            margin: 0 auto 1.2rem auto;
+            background: repeating-linear-gradient(90deg, #fff, #fff 3px, #000 3px, #000 8px);
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+        }
+
+        /* Editorial Design Matrix */
+        .manifesto {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+        }
+
+        .section-tag {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--baby-pink);
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 4.5rem 3rem;
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .card::after {
+            content: '★';
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            color: var(--baby-pink);
+            font-size: 1.2rem;
+        }
+
+        .card h3 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.04em;
+            color: #fff;
+        }
+
+        .card p {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            color: #ecdcf2;
+            line-height: 1.6;
+        }
+
+        /* Modal Panels */
+        .portal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 2, 13, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .portal-content {
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid #fff;
+            padding: 5rem 2.5rem;
+            background: #240046;
+            box-shadow: -12px 12px 0px var(--hot-pink);
+            border-radius: 16px;
+        }
+
+        .portal-content h2 {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 3.2rem;
+            text-transform: lowercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .portal-content input {
+            font-family: 'Arial Black', sans-serif;
+            width: 100%;
+            padding: 1.2rem;
+            background: #000;
+            border: 2px solid var(--card-border);
+            color: #fff;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 50px;
+        }
+
+        .portal-content input:focus {
+            outline: none;
+            border-color: var(--hot-pink);
+        }
+
+        .admin-fields label {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 0.75rem;
+            color: var(--baby-pink);
+            text-transform: uppercase;
+            display: block;
+            text-align: left;
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+
+        .close-portal {
+            display: inline-block;
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            font-family: 'Arial Black', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: underline;
+            color: var(--baby-pink);
+        }
+
+        footer {
+            padding: 7rem 2rem;
+            text-align: center;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #5c4d6c;
+            letter-spacing: 0.2rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="photo-grain"></div>
+
+    <header>
+        <a href="#" class="logo">xyoux<span>x</span></a>
+        <div class="status-badge">exclusive space</div>
+    </header>
+
+    <section class="hero">
+        <h1>delicate<br><span class="italic-serif">hyper</span><br><span class="highlight">collective</span></h1>
+        <p>A beautiful independent music and subculture infrastructure operated purely by creators aged 16–24.</p>
+        <button class="btn" onclick="togglePortal('userPortal')">open invitation</button>
+    </section>
+
+    <!-- KEEPSAKE PRINT PASS TICKET -->
+    <section class="ticket-container" id="cyberTicket">
+        <div class="ticket-header">★ Private Invitation Token ★</div>
+        <div class="ticket-body">
+            <div class="ticket-title">xyoux pass</div>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="ticket-meta">
+                    <span>THEME VIBE</span>
+                    <div id="t-theme">Latex Minimalist</div>
+                </div>
+                <div class="ticket-meta">
+                    <span>ZONE AREA</span>
+                    <div id="t-area">Warehouse District</div>
+                </div>
+                <div class="ticket-meta">
+                    <span>LOCATION</span>
+                    <div id="t-coords">422 Industrial Way</div>
+                </div>
+                <div class="ticket-meta">
+                    <span>DOOR TIME</span>
+                    <div id="t-time">23:00 SHARP</div>
+                </div>
+            </div>
+        </div>
+        <div class="ticket-footer">
+            <div class="barcode"></div>
+            <div style="font-family: 'Arial Black', sans-serif; font-size: 0.75rem; font-weight: 900; color: var(--hot-pink); letter-spacing: 0.05em;">PRESENT ENTRY BRIEFING AT GATEWAYS</div>
+        </div>
+    </section>
+
+    <!-- Structural Values -->
+    <section class="manifesto">
+        <div class="section-tag">— structural pillars —</div>
+        <div class="grid">
+            <div class="card">
+                <h3>Youth Autonomy</h3>
+                <p>We built this community ecosystem from scratch. xyoux is completely envisioned, curated, and sustained by active young creative units aged 16–24. We set the tone.</p>
+            </div>
+            <div class="card" style="border-color: var(--hot-pink);">
+                <h3>Mutual Aid Infusion</h3>
+                <p>We channel underground gathering energies into physical community backing. A firm 25% share of event entry revenues goes straight to queer youth community shelters and local street kitchens.</p>
+            </div>
+            <div class="card">
+                <h3>Total Presence</h3>
+                <p>To preserve the look, feel, and safety of our dynamic creative circles, hardware phone lenses are securely sealed at front check-ins. Live in the reflection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY CODE MODAL -->
+    <div class="portal-overlay" id="userPortal">
+        <div class="portal-content">
+            <h2>enter code</h2>
+            <p style="color: #ecdcf2; margin-bottom: 2rem; font-family: 'Georgia', serif; font-style: italic;">Input your collective invitation token to reveal your dynamic access pass.</p>
+            <input type="text" placeholder="XYOUX-XXXX" id="inviteCode">
+            <button class="btn" style="width: 100%; box-shadow: none;" onclick="validateKey()">verify pass</button>
+            <span class="close-portal" onclick="togglePortal('userPortal')">[ close gate ]</span>
+        </div>
+    </div>
+
+    <!-- CLEAN ADMIN DESIGN PANEL -->
+    <div class="portal-overlay" id="adminPortal">
+        <div class="portal-content" style="box-shadow: -12px 12px 0px var(--baby-pink);">
+            <h2 style="color: var(--baby-pink);">curation core</h2>
+            <p style="color: #ecdcf2; margin-bottom: 2rem; font-family: 'Georgia', serif; font-style: italic;">Update the active invitation details across the local network.</p>
+            
+            <div class="admin-fields">
+                <label>Event Theme/Vibe</label>
+                <input type="text" id="admTheme" value="Latex Minimalist / High Gloss">
+                
+                <label>Zone Area</label>
+                <input type="text" id="admArea" value="Industrial Sector East">
+                
+                <label>Exact Location</label>
+                <input type="text" id="admCoords" value="422 Industrial Way, Suite B">
+                
+                <label>Door Timing</label>
+                <input type="text" id="admTime" value="23:00 SHARP — LATE">
+            </div>
+            
+            <button class="btn" style="width: 100%; box-shadow: none; background: #fff; border-color: #fff; color: #000;" onclick="saveAdminConfig()">save updates</button>
+            <span class="close-portal" onclick="togglePortal('adminPortal')">[ Close Console ]</span>
+        </div>
+    </div>
+
+    <footer style="cursor: pointer;" onclick="togglePortal('adminPortal')">
+        © 2026 xyoux. independent subculture engine. [ open curation console ]
+    </footer>
+
+    <script>
+        const VALID_TOKENS = new Set([
+            "XYOUX-A1B2", "XYOUX-C3D4", "XYOUX-E5F6", "XYOUX-G7H8", "XYOUX-J9K0", "XYOUX-L1M2", "XYOUX-N3P4", "XYOUX-Q5R6", "XYOUX-S7T8", "XYOUX-U9V0",
+            "XYOUX-W1X2", "XYOUX-Y3Z4", "XYOUX-B5C6", "XYOUX-D7E8", "XYOUX-F9G0", "XYOUX-H1J2", "XYOUX-K3L4", "XYOUX-M5N6", "XYOUX-P7Q8", "XYOUX-R9S0"
+        ]);
+
+        let eventConfig = {
+            theme: "Latex Minimalist",
+            area: "Warehouse District",
+            coords: "422 Industrial Way",
+            time: "23:00 SHARP"
+        };
+
+        if (localStorage.getItem('xyoux_config')) {
+            eventConfig = JSON.parse(localStorage.getItem('xyoux_config'));
+        }
+
+        function togglePortal(id) {
+            const portal = document.getElementById(id);
+            portal.style.display = (portal.style.display === 'flex') ? 'none' : 'flex';
+            
+            if(id === 'adminPortal') {
+                document.getElementById('admTheme').value = eventConfig.theme;
+                document.getElementById('admArea').value = eventConfig.area;
+                document.getElementById('admCoords').value = eventConfig.coords;
+                document.getElementById('admTime').value = eventConfig.time;
+            }
+        }
+
+        function saveAdminConfig() {
+            eventConfig.theme = document.getElementById('admTheme').value;
+            eventConfig.area = document.getElementById('admArea').value;
+            eventConfig.coords = document.getElementById('admCoords').value;
+            eventConfig.time = document.getElementById('admTime').value;
+
+            localStorage.setItem('xyoux_config', JSON.stringify(eventConfig));
+            alert('EVENT PARAMETERS RECONFIGURED.');
+            togglePortal('adminPortal');
+            
+            if(document.getElementById('cyberTicket').style.display === 'block') {
+                renderTicketData();
+            }
+        }
+
+        function renderTicketData() {
+            document.getElementById('t-theme').innerText = eventConfig.theme;
+            document.getElementById('t-area').innerText = eventConfig.area;
+            document.getElementById('t-coords').innerText = eventConfig.coords;
+            document.getElementById('t-time').innerText = eventConfig.time;
+        }
+
+        function validateKey() {
+            const tokenInput = document.getElementById('inviteCode').value.trim().toUpperCase();
+
+            if (VALID_TOKENS.has(tokenInput)) {
+                togglePortal('userPortal');
+                renderTicketData();
+
+                const ticket = document.getElementById('cyberTicket');
+                ticket.style.display = 'block';
+                ticket.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('ACCESS DENIED: Token code unrecognized.');
+            }
+        }
+
+        window.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                togglePortal('adminPortal');
+            }
+        });
+    </script>
+</body>
+</html>
